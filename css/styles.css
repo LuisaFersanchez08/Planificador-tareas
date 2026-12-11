@@ -26,7 +26,7 @@ body {
 }
 
 .banner h1 {
-    color: pink;
+    color: #5c0a5a;
     font-family: var(--fuente-titulos);
     font-weight: 600;
     font-style: normal;
@@ -34,8 +34,8 @@ body {
 }
 
 .banner p {
-    font-size: 1.25rem;
-    color: #0a0a0a;
+    font-size: 2rem;
+    color: #5c0a5a;
     font-family: var(--fuente-texto);
 }
 
@@ -53,6 +53,9 @@ body {
 #formulario-tareas select,
 #formulario-tareas textarea {
     font-family: var(--fuente-texto);
+    color: #390438;
+    font-weight: 400;
+    font-size: 1.5rem;
 }
 
 .container-tareas {
@@ -60,6 +63,9 @@ body {
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 8px solid rgba(220, 43, 226, 0.15);
+    
+    
 
 }
 
@@ -91,8 +97,9 @@ body {
 }
 
 h2 {
-    color: rgb(15, 15, 15);
+    color: #5c0a5a;
     font-family: var(--fuente-texto);
+    font-weight: 600;
 }
 
 .carousel-img {
