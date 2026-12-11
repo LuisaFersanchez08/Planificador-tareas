@@ -96,10 +96,8 @@ h2 {
 }
 
 .carousel-img {
-
-    height: 350px;
-    object-fit: cover;
-
+  height: 352px;
+  object-fit: cover;
 }
 
 .container-frases {
