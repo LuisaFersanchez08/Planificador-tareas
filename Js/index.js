@@ -113,11 +113,10 @@ formulario.addEventListener('submit', async (event) => {
 
     if (hayErrores) return;
 
-    // Acá añadimos los ingredientes al pastel y esperamos ("await") a que el mesero (Spring Boot) los guarde en PostgreSQL
+    // Enviamos los 5 parámetros en el orden exacto que recibe taskManager.addTask()
     await taskManager.addTask(
         nombre,
         descripcion,
-        inicio,
         final,
         estado,
         categoria

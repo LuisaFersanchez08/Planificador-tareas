@@ -1,15 +1,15 @@
 // Dirección de la cocina/mostrador de Spring Boot donde recibe los pedidos TaskController
 const API_URL = 'http://localhost:8080/api/tasks';
 
-// Exportamos el molde principal del pastel  para que index.js pueda importarlo y usarlo
+// Exportamos el molde principal del pastel para que index.js pueda importarlo y usarlo
 export class TaskManager {
 
-    // Constructor prepara la bandeja vacía  cuando sacamos el molde nuevo.
+    // Constructor prepara la bandeja vacía cuando sacamos el molde nuevo.
     constructor() {
         this.tasks = [];
     }
 
-    // 1. CARGAR TAREAS  Vamos a la despensa de PostgreSQL y traemos todos los pasteles que ya estaban horneados y guardados
+    // 1. CARGAR TAREAS: Vamos a la despensa de PostgreSQL y traemos todos los pasteles que ya estaban horneados y guardados
     async load() {
         try {
             // Le pedimos al mesero (Spring Boot) la lista completa de tareas
@@ -25,16 +25,16 @@ export class TaskManager {
         }
     }
 
-    // 2. AÑADIR TAREA  Tomamos los ingredientes nuevos del formulario, armamos el pastel y lo mandamos a hornear y guardar en PostgreSQL
+    // 2. AÑADIR TAREA: Tomamos los ingredientes nuevos del formulario, armamos el pastel y lo mandamos a hornear y guardar en PostgreSQL
     async addTask(name, description, dueDate, status, category) {
         // Preparamos el paquete con los mismos nombres exactos que espera el molde Task.java en el backend
         const nuevaTarea = {
             name: name,
             description: description,
             dueDate: dueDate || null, // Si no pusieron fecha final, enviamos null para que Java no se confunda
-            status: status,
-            category: category,
-            completed: false
+            status: status || 'PENDIENTE',
+            category: category || null,
+            completed: status === 'COMPLETADO'
         };
 
         try {
@@ -49,7 +49,10 @@ export class TaskManager {
                 body: JSON.stringify(nuevaTarea)
             });
 
-            if (!response.ok) throw new Error('Error al guardar la tarea');
+            if (!response.ok) {
+                const detalleError = await response.text();
+                throw new Error(`Error al guardar la tarea (${response.status}): ${detalleError}`);
+            }
 
             // Recibimos de vuelta el pastel ya horneado, que ahora sí trae el ID real que le asignó PostgreSQL
             const tareaGuardada = await response.json();
@@ -61,7 +64,7 @@ export class TaskManager {
         }
     }
 
-    // 3. ACTUALIZAR TAREA  Reemplaza al antiguo save() de localStorage. Le avisa a PostgreSQL cuando decoramos o terminamos un pastel (ej. cambiarlo a DONE o IN PROGRESS)
+    // 3. ACTUALIZAR TAREA: Le avisa a PostgreSQL cuando decoramos o terminamos un pastel (ej. cambiarlo a COMPLETADO o EN_PROGRESO)
     async updateTask(task) {
         try {
             // Vamos directo a la ficha de ese pastel usando su ID (ej. http://localhost:8080/api/tasks/1)
@@ -85,7 +88,7 @@ export class TaskManager {
         return this.tasks.find(task => task.id === taskId);
     }
 
-    // 4. BORRAR TAREA  Tira el pastel de la despensa de PostgreSQL y luego lo quita de nuestra bandeja
+    // 4. BORRAR TAREA: Tira el pastel de la despensa de PostgreSQL y luego lo quita de nuestra bandeja
     async deleteTask(taskId) {
         try {
             // Le decimos al mesero que elimine en la base de datos el pastel con ese ID
@@ -102,14 +105,14 @@ export class TaskManager {
         }
     }
 
-    // de la vitrina toma cada pastel de la bandeja (this.tasks) y le arma su tarjeta visual en el HTML
+    // De la vitrina toma cada pastel de la bandeja (this.tasks) y le arma su tarjeta visual en el HTML
     mostrarTareas(contenedor) {
         // Limpiamos primero la vitrina para no repetir pasteles que ya estaban exhibidos
         contenedor.innerHTML = '';
 
         this.tasks.forEach((task) => {
 
-            // Creamos el espacio  donde irá acomodada cada tarjeta
+            // Creamos el espacio donde irá acomodada cada tarjeta
             const columna = document.createElement('div');
             columna.className = 'col-auto';
 
@@ -184,4 +187,3 @@ export class TaskManager {
         });
     }
 }
-
